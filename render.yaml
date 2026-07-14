@@ -1,0 +1,29 @@
+# Render Blueprint for VidGrab — FREE tier (Node web service).
+#
+# On Render's free plan this runs as a plain Node service. It does NOT have
+# yt-dlp/ffmpeg, so downloads go through the public Cobalt API (no extra setup).
+# This works for the vast majority of YouTube videos.
+#
+# Deploy steps:
+#   1. Push this repo to GitHub.
+#   2. https://dashboard.render.com → New → Blueprint Instance → connect repo.
+#   3. Render reads this file and deploys automatically.
+#   4. Your site is live at https://videoyt.onrender.com (or your chosen name).
+#
+# NOTE: For 1080p merging + Shorts + full channel .zip via yt-dlp, use the
+# Docker runtime instead (see Dockerfile) — that requires a paid Render plan or
+# a free Docker host like Railway.
+
+services:
+  - type: web
+    name: vidgrab
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production

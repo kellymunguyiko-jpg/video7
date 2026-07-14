@@ -1,0 +1,22 @@
+# Netlify configuration for VidGrab (Next.js App Router)
+#
+# IMPORTANT: do NOT set `publish = ".next"` here. The @netlify/plugin-nextjs
+# plugin detects the Next.js build output automatically. Setting publish
+# manually breaks the deploy and prevents Netlify from assigning a URL.
+#
+# How deploy works:
+#   - The plugin runs `npm run build` and wires up serverless functions for
+#     API routes and SSR pages.
+#   - Downloads use the Cobalt public API (no Python/ffmpeg needed), so the
+#     frontend + single-video downloads work on Netlify.
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # DATABASE_URL is optional and lazy-loaded; build works without it.
+
+# Official Next.js runtime for Netlify (handles App Router + API routes + SSR).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
